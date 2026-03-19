@@ -1,0 +1,50 @@
+
+import java.util.HashMap;
+import java.util.Map;
+package BannerApp;
+public class BannerApp {
+
+    // Centralized Pattern Registry
+    private static final Map<Character, String[]> patternMap = new HashMap<>();
+
+    static {
+        // Initialize the Map with character data
+        patternMap.put('O', new String[]{" OOO ", "O   O", "O   O", "O   O", " OOO "});
+        patternMap.put('P', new String[]{"PPPP ", "P   P", "PPPP ", "P    ", "P    "});
+        patternMap.put('S', new String[]{" SSSS", "S    ", " SSS ", "    S", "SSSS "});
+    }
+
+    public static void main(String[] args) {
+        // Now we can render any combination of the stored letters
+        renderWord("OOPS");
+    }
+
+    /**
+     * UC8: Universal rendering function using Map lookup and StringBuilder
+     */
+    public static void renderWord(String word) {
+        int height = 5; // Assuming all patterns are 5 lines high
+        StringBuilder[] bannerRows = new StringBuilder[height];
+
+        // Initialize StringBuilders for each row
+        for (int i = 0; i < height; i++) {
+            bannerRows[i] = new StringBuilder();
+        }
+
+        // Process each character in the input string
+        for (char c : word.toUpperCase().toCharArray()) {
+            String[] pattern = patternMap.get(c);
+
+            if (pattern != null) {
+                for (int i = 0; i < height; i++) {
+                    bannerRows[i].append(pattern[i]).append("  "); // Add spacing between letters
+                }
+            }
+        }
+
+        // Final Output
+        for (StringBuilder row : bannerRows) {
+            System.out.println(row.toString());
+        }
+    }
+}
